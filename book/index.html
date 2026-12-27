@@ -167,8 +167,8 @@ html[data-theme="dark"] ::selection{background:rgba(90,179,136,.3)}
 .vol-parts li{display:flex;gap:6px;overflow:hidden}
 .vol-parts li span{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .vol-parts i{font-style:normal;color:var(--gold);font-weight:700;font-size:11.5px;flex:none;padding-top:1px}
-.vol-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px dashed var(--line)}
-.vol-enter{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:13px;font-weight:700;color:var(--green)}
+.vol-actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 10px;padding-top:12px;border-top:1px dashed var(--line)}
+.vol-enter{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:13px;font-weight:700;color:var(--green);white-space:nowrap}
 .vol-enter span{transition:transform .15s}
 .vol-enter:hover span{transform:translateX(4px)}
 .vol-pdf{font-size:12px;color:var(--ink-3);text-decoration:none;white-space:nowrap}
@@ -473,6 +473,9 @@ body.refs-off .hotspots{display:none}
   .vol-parts{display:none}
   .vol-card .vol-kicker{margin-top:10px}
   .vol-card h3{font-size:17px}
+  .vol-enter{font-size:12.5px;gap:5px}
+  .vol-pdf{font-size:11.5px}
+  .vol-actions{gap:3px 8px}
   .htoc{grid-template-columns:1fr}
   .tb-btn .lbl{display:none}
   #crumbs{font-size:11.5px;gap:5px}

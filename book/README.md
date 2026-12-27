@@ -43,6 +43,33 @@ python render.py      # 12 进程并行渲染 8512 页，约 2 分钟；已存�
 - `window.BOOK_REFS[v][page]`：`[[x0%,y0%,x1%,y1%,目标卷,目标页,'表1-1-4'], …]`（相对页面宽高的百分比）
 - `window.BOOK_TEXT[v]`：`"\x01"` 分隔的逐页 OCR 文本（空串表示前置页）。
 
+## 在线访问（GitHub Pages）
+
+已部署到 fork 仓库 `ZorroYanBo/handbook-of-mechanical-design` 的 `gh-pages` 分支（因原仓库无推送权限），地址：
+
+- 入口（自动跳到阅读器）：<https://zorroyanbo.github.io/handbook-of-mechanical-design/>
+- 阅读器：<https://zorroyanbo.github.io/handbook-of-mechanical-design/book/index.html>
+- 深链示例：`…/book/index.html#/read/2/900`（第 2 卷 PDF 第 900 页）
+
+`gh-pages` 分支结构（站点根目录 = 分支根）：
+
+```
+gh-pages/
+├── .nojekyll              关闭 Jekyll，否则 8512 个页面图会被忽略
+├── index.html             仓库根跳转页 → book/index.html
+├── 机械设计手册 第六版 第1卷.PDF … 第5卷.PDF   原件（普通 git 对象，非 LFS）
+└── book/                  与本地 book/ 相同的 index.html、pages/、data/、build/
+```
+
+要点：
+
+- **原仓库的 PDF 是 Git LFS 对象**，GitHub 网页（blob 页）打开显示 `Unable to render code block`，`raw.githubusercontent.com` 只返回 133 字节的 LFS 指针文本，`media.githubusercontent.com` 返回 `application/octet-stream` + `nosniff` 只能下载。所以要让「PDF 原件」能在线直接预览，`gh-pages` 分支里放了 5 卷 PDF 的**普通副本**（该分支没有 `.gitattributes`，`git check-attr filter` 为 unspecified，不会走 LFS）。
+- 阅读器里的「PDF 原件」链接（书架卡片右下、阅读器顶栏 `PDF`）使用相对路径 `../<原文件名>`。本地双击 `book/index.html` 时指向仓库根目录的 PDF；Pages 上指向站点根的 PDF，同一份 HTML 无需改动。如需换地址，可在页面里预先定义 `window.BOOK_PDF = {1:'…', …, 5:'…'}` 覆盖。
+- 更新站点：把改动过的文件同步到 `gh-pages` 分支的 `book/` 后提交推送即可，例如
+  `git push https://github.com/ZorroYanBo/handbook-of-mechanical-design.git HEAD:gh-pages`（需在 `gh-pages` 分支的 worktree 中操作）。
+- GitHub Pages 对 `.pdf` 返回 `Content-Type: application/pdf`、支持 Range，桌面 Chrome/Edge/Firefox 与 iOS Safari 可页内预览；Android Chrome 无内置 PDF 阅读器，会先下载再交给外部应用打开——这是浏览器差异，不是链接问题。
+- 站点约 500 MB（页面图 ~190 MB + PDF ~289 MB），超出 Pages「建议 ≤1 GB」以内；仓库每月 100 GB 软性带宽额度，仅供个人/小范围分享够用。
+
 ## 已知限制
 
 - 正文为原书影印图像，**不做文字重排**；OCR 文字层只用于搜索与定位，个别识别误差（全角/半角、上下标）以页面图像为准。
